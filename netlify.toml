@@ -2,6 +2,11 @@
   command = "npm run build"
   publish = ".next"
 
+# Listed explicitly: Netlify only auto-installs its Next.js adapter on
+# Git-linked builds, and without it the site serves a 404.
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
+
 [[headers]]
   for = "/*"
   [headers.values]
