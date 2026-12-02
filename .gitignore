@@ -1,0 +1,41 @@
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+
+# testing
+/coverage
+
+# next.js
+/.next/
+/out/
+
+# production
+/build
+
+# misc
+.DS_Store
+*.pem
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# env files — real keys never get committed; the example file does
+.env*
+!.env.example
+
+# vercel / netlify
+.vercel
+.netlify
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+
+# The VSL is hosted on a video platform (see NEXT_PUBLIC_VSL_EMBED_URL).
+# The original file sits here for local preview only and is far too big for git.
+/public/videos/*.mp4
+/public/videos/*.mov
