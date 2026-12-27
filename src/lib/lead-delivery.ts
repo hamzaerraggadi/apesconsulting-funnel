@@ -27,7 +27,10 @@ export function slugify(value: string): string {
 
 export function leadTags(input: {
   city: string;
+  /** « Langue de contact » picked in the form (defaults to the page language). */
   langue: Language;
+  /** Language of the funnel page the visitor filled in: /ar -> "ar", / -> "fr". */
+  funnelLanguage: Language;
   utmCampaign?: string;
   utmContent?: string;
 }): string[] {
@@ -35,6 +38,8 @@ export function leadTags(input: {
     ...BASE_TAGS,
     `ville-${slugify(input.city)}`,
     `langue-${input.langue}`,
+    // Always the page language, for GHL automations that answer in the funnel's language.
+    `funnel-${input.funnelLanguage}`,
     input.utmCampaign,
     input.utmContent,
   ].filter((tag): tag is string => Boolean(tag));

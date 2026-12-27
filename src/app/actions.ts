@@ -71,6 +71,7 @@ export async function submitLead(input: LeadInput): Promise<LeadResult> {
   const tags = leadTags({
     city,
     langue,
+    funnelLanguage: uiLanguage,
     utmCampaign: attribution.utm_campaign,
     utmContent: attribution.utm_content,
   });
